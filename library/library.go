@@ -80,6 +80,7 @@ func (lib *Library) Console() {
 	for run {
 		var input int
 		fmt.Println("1.Add book 2.Borrow 3.Return 4.List available 0.Back")
+		fmt.Print("> ")
 		fmt.Scanln(&input)
 		switch input {
 		case 1:
@@ -101,6 +102,8 @@ func (lib *Library) Console() {
 			err := lib.AddBook(book)
 			if err != nil {
 				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book added")
 			}
 		case 2:
 			var id string
@@ -109,6 +112,8 @@ func (lib *Library) Console() {
 			err := lib.BorrowBook(id)
 			if err != nil {
 				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book borrowed")
 			}
 		case 3:
 			var id string
@@ -117,6 +122,8 @@ func (lib *Library) Console() {
 			err := lib.ReturnBook(id)
 			if err != nil {
 				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book returned")
 			}
 		case 4:
 			fmt.Println(lib.ListAvailableBooks())
