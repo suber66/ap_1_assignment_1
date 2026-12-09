@@ -15,4 +15,8 @@ func main() {
 	lib := library.NewLibrary()
 	err := lib.AddBook(book)
 	fmt.Println(lib, book, err)
+	err = lib.BorrowBook(book.ID)
+	fmt.Println(lib, book, err)
+	err = lib.BorrowBook(book.ID)
+	fmt.Println(lib, book, err)
 }

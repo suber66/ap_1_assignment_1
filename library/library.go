@@ -31,3 +31,17 @@ func (lib *Library) AddBook(b Book) error {
 	lib.Books[b.ID] = b
 	return nil
 }
+
+//L4
+func (lib *Library) BorrowBook(id string) error {
+	book, ok := lib.Books[id]
+	if !ok {
+		return errors.New("Book doesn't exist")
+	}
+	if book.IsBorrowed {
+		return errors.New("Book is already borrowed")
+	}
+	book.IsBorrowed = true
+	lib.Books[id] = book
+	return nil
+}
