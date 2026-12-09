@@ -1,5 +1,7 @@
 package library
 
+import "errors"
+
 //L1
 type Book struct {
 	ID         string
@@ -18,4 +20,14 @@ func NewLibrary() *Library {
 		Books: make(map[string]Book),
 	}
 	return lib
+}
+
+//L3
+func (lib *Library) AddBook(b Book) error {
+	_, ok := lib.Books[b.ID]
+	if ok {
+		return errors.New("Book already in library")
+	}
+	lib.Books[b.ID] = b
+	return nil
 }
