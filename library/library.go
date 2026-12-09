@@ -98,17 +98,26 @@ func (lib *Library) Console() {
 				Author:     author,
 				IsBorrowed: false,
 			}
-			lib.AddBook(book)
+			err := lib.AddBook(book)
+			if err != nil {
+				fmt.Println("Error:", err)
+			}
 		case 2:
 			var id string
 			fmt.Print("ID:")
 			fmt.Scanln(&id)
-			lib.BorrowBook(id)
+			err := lib.BorrowBook(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			}
 		case 3:
 			var id string
 			fmt.Print("ID:")
 			fmt.Scanln(&id)
-			lib.ReturnBook(id)
+			err := lib.ReturnBook(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			}
 		case 4:
 			fmt.Println(lib.ListAvailableBooks())
 		case 0:
