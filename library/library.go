@@ -79,7 +79,7 @@ func (lib *Library) Console() {
 	var run bool = true
 	for run {
 		var input int
-		fmt.Println("1.Add book 2. Borrow 3. Return 4. List available 0. Back")
+		fmt.Println("1.Add book 2.Borrow 3.Return 4.List available 0.Back")
 		fmt.Scanln(&input)
 		switch input {
 		case 1:
