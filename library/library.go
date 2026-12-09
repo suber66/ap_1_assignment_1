@@ -77,19 +77,41 @@ func (lib *Library) ListAvailableBooks() []Book {
 // L7
 func Console() {
 	var run bool = true
+	lib := NewLibrary()
 	for run {
 		var input int
 		fmt.Println("1.Add book 2. Borrow 3. Return 4. List available 0. Back")
-		fmt.Scan(&input)
+		fmt.Scanln(&input)
 		switch input {
 		case 1:
-			fmt.Println("Added")
+			var (
+				id, tittle, author string
+			)
+			fmt.Print("ID:")
+			fmt.Scanln(&id)
+			fmt.Print("Tittle:")
+			fmt.Scanln(&tittle)
+			fmt.Print("Author:")
+			fmt.Scanln(&author)
+			book := Book{
+				ID:         id,
+				Tittle:     tittle,
+				Author:     author,
+				IsBorrowed: false,
+			}
+			lib.AddBook(book)
 		case 2:
-			fmt.Println("Borrowed")
+			var id string
+			fmt.Print("ID:")
+			fmt.Scanln(&id)
+			lib.BorrowBook(id)
 		case 3:
-			fmt.Println("Returned")
+			var id string
+			fmt.Print("ID:")
+			fmt.Scanln(&id)
+			lib.ReturnBook(id)
 		case 4:
-			fmt.Println("Listed")
+			fmt.Println(lib.ListAvailableBooks())
 		case 0:
 			fmt.Println("Back")
 			run = false
