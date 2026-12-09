@@ -75,9 +75,8 @@ func (lib *Library) ListAvailableBooks() []Book {
 }
 
 // L7
-func Console() {
+func (lib *Library) Console() {
 	var run bool = true
-	lib := NewLibrary()
 	for run {
 		var input int
 		fmt.Println("1.Add book 2. Borrow 3. Return 4. List available 0. Back")
