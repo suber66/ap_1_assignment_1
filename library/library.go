@@ -45,3 +45,17 @@ func (lib *Library) BorrowBook(id string) error {
 	lib.Books[id] = book
 	return nil
 }
+
+//L5
+func (lib *Library) ReturnBook(id string) error {
+	book, ok := lib.Books[id]
+	if !ok {
+		return errors.New("Book doesn't exist")
+	}
+	if !book.IsBorrowed {
+		return errors.New("Book is not borrowed")
+	}
+	book.IsBorrowed = false
+	lib.Books[id] = book
+	return nil
+}

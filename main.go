@@ -19,4 +19,8 @@ func main() {
 	fmt.Println(lib, book, err)
 	err = lib.BorrowBook(book.ID)
 	fmt.Println(lib, book, err)
+	err = lib.ReturnBook(book.ID)
+	fmt.Println(lib, book, err)
+	err = lib.ReturnBook(book.ID)
+	fmt.Println(lib, book, err)
 }
