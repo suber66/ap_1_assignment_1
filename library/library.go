@@ -1,8 +1,11 @@
 package library
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
-//L1
+// L1
 type Book struct {
 	ID         string
 	Tittle     string
@@ -10,7 +13,7 @@ type Book struct {
 	IsBorrowed bool
 }
 
-//L2
+// L2
 type Library struct {
 	Books map[string]Book
 }
@@ -22,7 +25,7 @@ func NewLibrary() *Library {
 	return lib
 }
 
-//L3
+// L3
 func (lib *Library) AddBook(b Book) error {
 	_, ok := lib.Books[b.ID]
 	if ok {
@@ -32,7 +35,7 @@ func (lib *Library) AddBook(b Book) error {
 	return nil
 }
 
-//L4
+// L4
 func (lib *Library) BorrowBook(id string) error {
 	book, ok := lib.Books[id]
 	if !ok {
@@ -46,7 +49,7 @@ func (lib *Library) BorrowBook(id string) error {
 	return nil
 }
 
-//L5
+// L5
 func (lib *Library) ReturnBook(id string) error {
 	book, ok := lib.Books[id]
 	if !ok {
@@ -60,7 +63,7 @@ func (lib *Library) ReturnBook(id string) error {
 	return nil
 }
 
-//L6
+// L6
 func (lib *Library) ListAvailableBooks() []Book {
 	var books []Book
 	for _, book := range lib.Books {
@@ -69,4 +72,29 @@ func (lib *Library) ListAvailableBooks() []Book {
 		}
 	}
 	return books
+}
+
+// L7
+func Console() {
+	var run bool = true
+	for run {
+		var input int
+		fmt.Println("1.Add book 2. Borrow 3. Return 4. List available 0. Back")
+		fmt.Scan(&input)
+		switch input {
+		case 1:
+			fmt.Println("Added")
+		case 2:
+			fmt.Println("Borrowed")
+		case 3:
+			fmt.Println("Returned")
+		case 4:
+			fmt.Println("Listed")
+		case 0:
+			fmt.Println("Back")
+			run = false
+		default:
+			fmt.Println("Wrong input")
+		}
+	}
 }

@@ -28,4 +28,5 @@ func main() {
 	fmt.Println(lib.ListAvailableBooks())
 	err = lib.ReturnBook(book.ID)
 	fmt.Println(lib.ListAvailableBooks())
+	library.Console()
 }
