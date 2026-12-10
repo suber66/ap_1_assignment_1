@@ -61,5 +61,6 @@ func main() {
 	fmt.Println(account.Withdraw(2000))
 	fmt.Println(account.Withdraw(-100))
 	fmt.Println(account)
+	fmt.Println(account.GetBalance())
 
 }
