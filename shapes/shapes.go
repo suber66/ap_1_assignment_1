@@ -65,8 +65,15 @@ func (t Triangle) Perimeter() float64 {
 	return t.SideA + t.SideB + t.SideC
 }
 
+func Print(s Shape) {
+	fmt.Print(reflect.TypeOf(s).Name())
+	fmt.Printf(" area: %.2f", s.Area())
+	fmt.Printf(" perimeter: %.2f", s.Perimeter())
+	fmt.Println()
+}
+
 // S3
-func Main() {
+func Demo() {
 	var shapes []Shape
 	shapes = append(shapes,
 		Rectangle{
@@ -83,9 +90,6 @@ func Main() {
 		},
 	)
 	for _, shape := range shapes {
-		fmt.Print(reflect.TypeOf(shape).Name())
-		fmt.Printf(" area: %.2f", shape.Area())
-		fmt.Printf(" perimeter: %.2f", shape.Perimeter())
-		fmt.Println()
+		Print(shape)
 	}
 }

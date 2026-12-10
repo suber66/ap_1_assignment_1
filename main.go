@@ -22,11 +22,8 @@ func main() {
 		IsBorrowed: false,
 	}
 	lib := library.NewLibrary()
-	err := lib.AddBook(book)
-	err = lib.AddBook(book_2)
-	fmt.Println(lib, book, err)
-
-	shapes.Main()
+	lib.AddBook(book)
+	lib.AddBook(book_2)
 
 	full_employee := company.FullTimeEmployee{
 		ID:            1,
@@ -40,12 +37,8 @@ func main() {
 		HoursWorked: 5,
 	}
 	company := company.NewCompany()
-	fmt.Println(full_employee.GetDetails())
-	fmt.Println(part_employee.GetDetails())
-	fmt.Println(company.AddEmployee(full_employee.ID, full_employee))
-	fmt.Println(company.AddEmployee(full_employee.ID, full_employee))
-	fmt.Println(company.AddEmployee(part_employee.ID, part_employee))
-	company.ListEmployees()
+	company.AddEmployee(full_employee.ID, full_employee)
+	company.AddEmployee(part_employee.ID, part_employee)
 
 	account := bank.BankAccount{
 		AccountNumber: "1",
@@ -53,6 +46,26 @@ func main() {
 		Balance:       0.0,
 		Transactions:  make([]string, 0),
 	}
-	account.Console()
+	run := true
+	for run {
+		var input int
+		fmt.Println("1.Library 2.Shapes 3.Company 4.Bank 0. Back")
+		fmt.Print("> ")
+		fmt.Scanln(&input)
+		switch input {
+		case 1:
+			lib.Console()
+		case 2:
+			shapes.Demo()
+		case 3:
+			company.ListEmployees()
+		case 4:
+			account.Console()
+		case 0:
+			run = false
+		default:
+			fmt.Println("Wrong input")
+		}
+	}
 
 }
