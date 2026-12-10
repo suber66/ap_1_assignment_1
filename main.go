@@ -1,6 +1,7 @@
 package main
 
 import (
+	"assignment1/company"
 	"assignment1/library"
 	"assignment1/shapes"
 	"fmt"
@@ -25,4 +26,18 @@ func main() {
 	fmt.Println(lib, book, err)
 
 	shapes.Main()
+
+	full_employee := company.FullTimeEmployee{
+		ID:            "1",
+		Name:          "Bob",
+		MonthlySalary: 15000.10,
+	}
+	part_employee := company.PartTimeEmployee{
+		ID:          "2",
+		Name:        "Alex",
+		HourlyRate:  120.3050,
+		HoursWorked: 5,
+	}
+	fmt.Println(full_employee.GetDetails())
+	fmt.Println(part_employee.GetDetails())
 }
