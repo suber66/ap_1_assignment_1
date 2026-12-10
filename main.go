@@ -28,12 +28,12 @@ func main() {
 	shapes.Main()
 
 	full_employee := company.FullTimeEmployee{
-		ID:            "1",
+		ID:            1,
 		Name:          "Bob",
 		MonthlySalary: 15000.10,
 	}
 	part_employee := company.PartTimeEmployee{
-		ID:          "2",
+		ID:          2,
 		Name:        "Alex",
 		HourlyRate:  120.3050,
 		HoursWorked: 5,
