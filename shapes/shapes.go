@@ -93,3 +93,62 @@ func Demo() {
 		Print(shape)
 	}
 }
+
+// Console for main
+func Console() {
+	run := true
+	var shapes []Shape
+	for run {
+		var input int
+		fmt.Println("1.Rectangle 2.Circle 3.Square 4.Triangle 5.List shapes 0.Back")
+		fmt.Print("> ")
+		fmt.Scanln(&input)
+		switch input {
+		case 1:
+			var width, height float64
+			fmt.Print("Width: ")
+			fmt.Scanln(&width)
+			fmt.Print("Height: ")
+			fmt.Scanln(&height)
+			shapes = append(shapes, Rectangle{
+				Width:  width,
+				Height: height,
+			})
+		case 2:
+			var radius float64
+			fmt.Print("Radius: ")
+			fmt.Scanln(&radius)
+			shapes = append(shapes, Circle{
+				Radius: radius,
+			})
+		case 3:
+			var side float64
+			fmt.Print("Side: ")
+			fmt.Scanln(&side)
+			shapes = append(shapes, Square{
+				Side: side,
+			})
+		case 4:
+			var sideA, sideB, sideC float64
+			fmt.Print("SideA: ")
+			fmt.Scanln(&sideA)
+			fmt.Print("SideB: ")
+			fmt.Scanln(&sideB)
+			fmt.Print("SideC: ")
+			fmt.Scanln(&sideC)
+			shapes = append(shapes, Triangle{
+				SideA: sideA,
+				SideB: sideB,
+				SideC: sideC,
+			})
+		case 5:
+			for _, shape := range shapes {
+				Print(shape)
+			}
+		case 0:
+			run = false
+		default:
+			fmt.Println("Wrong input")
+		}
+	}
+}

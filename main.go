@@ -57,7 +57,7 @@ func main() {
 		case 1:
 			lib.Console()
 		case 2:
-			shapes.Demo()
+			shapes.Console()
 		case 3:
 			company.ListEmployees()
 		case 4:
