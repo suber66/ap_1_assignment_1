@@ -43,5 +43,6 @@ func main() {
 	fmt.Println(part_employee.GetDetails())
 	fmt.Println(company.AddEmployee(full_employee.ID, full_employee))
 	fmt.Println(company.AddEmployee(full_employee.ID, full_employee))
-	fmt.Println(company)
+	fmt.Println(company.AddEmployee(part_employee.ID, part_employee))
+	company.ListEmployees()
 }

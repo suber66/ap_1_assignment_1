@@ -2,6 +2,7 @@ package company
 
 import (
 	"errors"
+	"fmt"
 	"strconv"
 )
 
@@ -52,4 +53,11 @@ func (company *Company) AddEmployee(id uint64, e Employee) error {
 	}
 	company.Employees[id] = e
 	return nil
+}
+
+// C5
+func (company Company) ListEmployees() {
+	for _, e := range company.Employees {
+		fmt.Println(e.GetDetails())
+	}
 }
