@@ -29,13 +29,13 @@ func main() {
 	full_employee := company.FullTimeEmployee{
 		ID:            1,
 		Name:          "Bob",
-		MonthlySalary: 15000.10,
+		MonthlySalary: 12500,
 	}
 	part_employee := company.PartTimeEmployee{
 		ID:          2,
 		Name:        "Alex",
-		HourlyRate:  120.3050,
-		HoursWorked: 5,
+		HourlyRate:  18.5,
+		HoursWorked: 40,
 	}
 	company := company.NewCompany()
 	company.AddEmployee(full_employee.ID, full_employee)
@@ -59,7 +59,7 @@ func main() {
 		case 2:
 			shapes.Console()
 		case 3:
-			company.ListEmployees()
+			company.Console()
 		case 4:
 			account.Console()
 		case 0:
