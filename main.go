@@ -1,6 +1,7 @@
 package main
 
 import (
+	"assignment1/bank"
 	"assignment1/company"
 	"assignment1/library"
 	"assignment1/shapes"
@@ -45,4 +46,17 @@ func main() {
 	fmt.Println(company.AddEmployee(full_employee.ID, full_employee))
 	fmt.Println(company.AddEmployee(part_employee.ID, part_employee))
 	company.ListEmployees()
+
+	account := bank.BankAccount{
+		AccountNumber: "1",
+		HolderName:    "Bob",
+		Balance:       0.0,
+		Transactions:  make([]string, 0),
+	}
+	fmt.Println(account)
+	fmt.Println(account.Deposit(100.0))
+	fmt.Println(account.Deposit(-100.0))
+	fmt.Println(account.Deposit(150.0))
+	fmt.Println(account)
+
 }
