@@ -1,14 +1,18 @@
 package shapes
 
-import "math"
+import (
+	"fmt"
+	"math"
+	"reflect"
+)
 
-//S1
+// S1
 type Shape interface {
 	Area() float64
 	Perimeter() float64
 }
 
-//S2
+// S2
 type Rectangle struct {
 	Width  float64
 	Height float64
@@ -59,4 +63,29 @@ func (t Triangle) Area() float64 {
 
 func (t Triangle) Perimeter() float64 {
 	return t.SideA + t.SideB + t.SideC
+}
+
+// S3
+func Main() {
+	var shapes []Shape
+	shapes = append(shapes,
+		Rectangle{
+			Width:  4.0,
+			Height: 8.0,
+		}, Circle{
+			Radius: 1.0,
+		}, Square{
+			Side: 2.0,
+		}, Triangle{
+			SideA: 3.0,
+			SideB: 4.0,
+			SideC: 5.0,
+		},
+	)
+	for _, shape := range shapes {
+		fmt.Print(reflect.TypeOf(shape).Name())
+		fmt.Printf(" area: %.2f", shape.Area())
+		fmt.Printf(" perimeter: %.2f", shape.Perimeter())
+		fmt.Println()
+	}
 }
