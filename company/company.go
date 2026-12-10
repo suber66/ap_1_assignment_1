@@ -1,13 +1,16 @@
 package company
 
-import "strconv"
+import (
+	"errors"
+	"strconv"
+)
 
-//C1
+// C1
 type Employee interface {
 	GetDetails() string
 }
 
-//C2
+// C2
 type FullTimeEmployee struct {
 	ID            uint64
 	Name          string
@@ -29,7 +32,7 @@ func (e PartTimeEmployee) GetDetails() string {
 	return strconv.FormatUint(e.ID, 10) + ": " + e.Name + " hourly rate: " + strconv.FormatFloat(e.HourlyRate, 'f', -1, 64) + "$" + " hours worked: " + strconv.Itoa(e.HoursWorked)
 }
 
-//C3
+// C3
 type Company struct {
 	Employees map[uint64]Employee
 }
@@ -39,4 +42,14 @@ func NewCompany() *Company {
 		Employees: make(map[uint64]Employee),
 	}
 	return company
+}
+
+// C4
+func (company *Company) AddEmployee(id uint64, e Employee) error {
+	_, ok := company.Employees[id]
+	if ok {
+		return errors.New("ID already exists")
+	}
+	company.Employees[id] = e
+	return nil
 }

@@ -38,6 +38,10 @@ func main() {
 		HourlyRate:  120.3050,
 		HoursWorked: 5,
 	}
+	company := company.NewCompany()
 	fmt.Println(full_employee.GetDetails())
 	fmt.Println(part_employee.GetDetails())
+	fmt.Println(company.AddEmployee(full_employee.ID, full_employee))
+	fmt.Println(company.AddEmployee(full_employee.ID, full_employee))
+	fmt.Println(company)
 }
