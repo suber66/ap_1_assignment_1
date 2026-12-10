@@ -53,14 +53,6 @@ func main() {
 		Balance:       0.0,
 		Transactions:  make([]string, 0),
 	}
-	fmt.Println(account)
-	fmt.Println(account.Deposit(100.0))
-	fmt.Println(account.Deposit(-100.0))
-	fmt.Println(account.Deposit(150.0))
-	fmt.Println(account.Withdraw(100))
-	fmt.Println(account.Withdraw(2000))
-	fmt.Println(account.Withdraw(-100))
-	fmt.Println(account)
-	fmt.Println(account.GetBalance())
+	account.Console()
 
 }
