@@ -1,11 +1,12 @@
 package main
 
 import (
-	"assignment1/bank"
-	"assignment1/company"
-	"assignment1/library"
-	"assignment1/shapes"
 	"fmt"
+
+	"github.com/suber66/ap_1_assignment_1/bank"
+	"github.com/suber66/ap_1_assignment_1/company"
+	"github.com/suber66/ap_1_assignment_1/library"
+	"github.com/suber66/ap_1_assignment_1/shapes"
 )
 
 func main() {
