@@ -114,6 +114,7 @@ func Console() {
 				Width:  width,
 				Height: height,
 			})
+			fmt.Println("Added rectangle")
 		case 2:
 			var radius float64
 			fmt.Print("Radius: ")
@@ -121,6 +122,7 @@ func Console() {
 			shapes = append(shapes, Circle{
 				Radius: radius,
 			})
+			fmt.Println("Added circle")
 		case 3:
 			var side float64
 			fmt.Print("Side: ")
@@ -128,6 +130,7 @@ func Console() {
 			shapes = append(shapes, Square{
 				Side: side,
 			})
+			fmt.Println("Added square")
 		case 4:
 			var sideA, sideB, sideC float64
 			fmt.Print("SideA: ")
@@ -141,6 +144,7 @@ func Console() {
 				SideB: sideB,
 				SideC: sideC,
 			})
+			fmt.Println("Added triangle")
 		case 5:
 			for _, shape := range shapes {
 				Print(shape)
