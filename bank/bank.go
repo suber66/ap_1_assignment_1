@@ -21,3 +21,16 @@ func (account *BankAccount) Deposit(amount float64) error {
 	account.Balance += amount
 	return nil
 }
+
+// B3
+func (account *BankAccount) Withdraw(amount float64) error {
+	if amount < 0.0 {
+		return errors.New("amount must be greater than 0")
+	}
+	if account.Balance < amount {
+		return errors.New("amount must be no more than balance")
+	}
+	account.Transactions = append(account.Transactions, "-"+strconv.FormatFloat(amount, 'f', -1, 64)+"$")
+	account.Balance -= amount
+	return nil
+}
