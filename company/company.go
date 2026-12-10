@@ -28,3 +28,15 @@ func (e FullTimeEmployee) GetDetails() string {
 func (e PartTimeEmployee) GetDetails() string {
 	return strconv.FormatUint(e.ID, 10) + ": " + e.Name + " hourly rate: " + strconv.FormatFloat(e.HourlyRate, 'f', -1, 64) + "$" + " hours worked: " + strconv.Itoa(e.HoursWorked)
 }
+
+//C3
+type Company struct {
+	Employees map[uint64]Employee
+}
+
+func NewCompany() *Company {
+	var company *Company = &Company{
+		Employees: make(map[uint64]Employee),
+	}
+	return company
+}
