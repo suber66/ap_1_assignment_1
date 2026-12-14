@@ -64,7 +64,7 @@ func (lib *Library) ReturnBook(id string) error {
 }
 
 // L6
-func (lib *Library) ListAvailableBooks() []Book {
+func (lib Library) ListAvailableBooks() []Book {
 	var books []Book
 	for _, book := range lib.Books {
 		if !book.IsBorrowed {
