@@ -1,0 +1,9 @@
+### 1. Library keeps books in a map, and BankAccount keeps transactions in a slice. Why does each collection fit its job? What would get worse if you swapped them?
+In library we need to get certain book very often, therefore map fits this job, because it can effectively give certain book with O(1) time complexity (if we use slice in this scenario it will be O(n) time complexity). For bank account we don't need to get certain transaction, but we need to see the order in which transactions are made.
+### 2. Name one of your methods that must have a pointer receiver. What exactly goes wrong with a value receiver, and how did you check it?
+BorrowBook() must have pointer receiver. If we use value receiver (lib Library) then value will be changed but for copy of library and not the original library, we can check it if we remove * from Library and then borrow book and list available, it will still show this book.
+### 3. Company keeps two kinds of employees in one map. How does ListEmployees print the right details for each kind without knowing the concrete type?
+We use interface with function. For both part time and full time we made function that interface declare. We initialize map of interface (Employee). Through each Employee we use function.
+### 4. Change request (describe, do not implement): the library must list available books in the order they were added. What do you change in your types and methods, and why?
+I think we can either change map for slice (in which we will lose in speed), or sort map by new book value: orderTime. If we sort map, we will need new value orderTime for book and counter for library. We will increment count by 1 and then add book with this value. After that, in list function we will sort them by orderTime via sort.SliceStable
+### 5. Checkpoint: what did your reviewer find, and what did you change after it (or why did you change nothing)?
