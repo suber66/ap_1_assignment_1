@@ -10,40 +10,12 @@ import (
 )
 
 func main() {
-	book := library.Book{
-		ID:         "1",
-		Tittle:     "Cool Book",
-		Author:     "Someone",
-		IsBorrowed: false,
-	}
-	book_2 := library.Book{
-		ID:         "2",
-		Tittle:     "Another Book",
-		Author:     "Someone",
-		IsBorrowed: false,
-	}
 	lib := library.NewLibrary()
-	lib.AddBook(book)
-	lib.AddBook(book_2)
-
-	full_employee := company.FullTimeEmployee{
-		ID:            1,
-		Name:          "Bob",
-		MonthlySalary: 12500,
-	}
-	part_employee := company.PartTimeEmployee{
-		ID:          2,
-		Name:        "Alex",
-		HourlyRate:  18.5,
-		HoursWorked: 40,
-	}
 	company := company.NewCompany()
-	company.AddEmployee(full_employee.ID, full_employee)
-	company.AddEmployee(part_employee.ID, part_employee)
 
 	account := bank.BankAccount{
 		AccountNumber: "1",
-		HolderName:    "Bob",
+		HolderName:    "Dias",
 		Balance:       0.0,
 		Transactions:  make([]string, 0),
 	}
