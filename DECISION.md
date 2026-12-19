@@ -1,25 +1,25 @@
-## Checkpoint – week 2 practice, 18.12.2026
+## Checkpoint – week 2 practice, 19.12.2026
 
-Dias, SE-2533. On my own (no partner): I wrote my answers first and checked them against my own code.
+Dias, SE-2533. Reviewer: Emil.
 
 ### Summary
 
 - Ping-pong: answered 3 card(s) (✓ 3, ~ 0, ✗ 0), asked or judged 3.
-- Bug forecast (on my own): 3 of 3 symptoms forecast right.
-- Change race: Employees in order – 3/3 tests in 6:34.
-- Recall: 2 of 5 answers about my code exactly right.
+- Sabotage: found the bug in 0:53, 0 hint(s) – History lies.
+- Change race: How many are out? – 3/3 tests in 2:24.
+- Recall: 5 of 5 answers about my code exactly right.
 
 ### Official check (A1 handout)
 
-| #   | Check                | Result | Note                                                                                                                                  |
-| --- | -------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | go run, menu, go vet | Passed | go run . then i see 1.Library 2.Shapes 3.Company 4.Bank 0. Back > exitted with 0, go vet ./... output empty                           |
-| 2   | Library errors       | Passed | go run . 1 1 B1 Name Author 1 Another Someone -> get Error: Book already in library, after this 2 X9 -> get Error: Book doesn't exist |
-| 3   | Shapes 3-4-5         | Passed | go run . 2 4 3 4 5 5 -> Triangle area: 6.00 perimeter: 12.00                                                                          |
-| 4   | Bank edge cases      | Passed | go run . 4 1 0 -> Error: amount must be greater than 0, 1 100 2 150 -> Error: amount must be no more than balance, 4 -> +100$         |
+| #   | Check                | Result | Note |
+| --- | -------------------- | ------ | ---- |
+| 1   | go run, menu, go vet | Passed | –    |
+| 2   | Library errors       | Passed | –    |
+| 3   | Shapes 3-4-5         | Passed | –    |
+| 4   | Bank edge cases      | Passed | –    |
 
-- The clearest name, and why: AddBook - says what it does
-- The least clear name, and why: Tittle - right name is title
+- The clearest name, and why: Console, because it shows what it does
+- The least clear name, and why: Tittle, because correct word is Title
 
 #### Requirements sweep
 
@@ -55,29 +55,21 @@ Nothing found in class.
 
 ### Ping-pong cards I answered
 
-| Card             | Req. | Topic              | Result | My prediction                          | Did what A1 asks |
-| ---------------- | ---- | ------------------ | ------ | -------------------------------------- | ---------------- |
-| Forget make      | L2   | Maps               | ✓      | –                                      | –                |
-| Same list twice? | L6   | Maps               | ✓      | B1 B2 B3 B4                            | –                |
-| go vet           | P2   | Packages and names | ✓      | it won't print anything for my project | –                |
-
-### Bug forecast – on my own
-
-| Bug              | My forecast                                                        | What I saw                                                                                     | Result |
-| ---------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ------ |
-| Circle confusion | If radius of circle isn't 2 it will calculate Area wrong           | go vet didn't see this and go run is working, but calculation is wrong                         | ✓      |
-| Wrong key        | It will allow us to add 2 book with same id which lead to an error | go run . and go vet ./... doesn't find anything, but adding book with same id will rewrite one | ✓      |
-| History lies     | it will append transaction that might be invalid                   | It added to transaction history transaction that was invalid                                   | ✓      |
+| Card                    | Req. | Topic                 | Result | My prediction                                                                          | Did what A1 asks |
+| ----------------------- | ---- | --------------------- | ------ | -------------------------------------------------------------------------------------- | ---------------- |
+| Same ID twice           | L3   | Errors and edge cases | ✓      | Error: book already exists                                                             | –                |
+| Overdraft               | B3   | Errors and edge cases | ✓      | Error: Can't withdraw more than balance has Only 1 history entry will be (Deposit 100) | –                |
+| Why a map, why a slice? | L2   | Maps                  | ✓      | –                                                                                      | –                |
 
 ### Recall – my code from memory
 
-| Question                                                                       | My answer                             | Result |
-| ------------------------------------------------------------------------------ | ------------------------------------- | ------ |
-| The exact name and type of the field where BankAccount keeps its transactions. | Transaction []string                  | ~      |
-| The exact error message when you borrow a book that does not exist.            | Error: doesn't have book with this ID | ~      |
-| Which of your BankAccount methods have a pointer receiver?                     | Deposit and Withdraw                  | ✓      |
-| How does your Shapes loop print the type name (Rectangle, Circle…)?            | typeof.Name()                         | ~      |
-| Key type and value type of the map in Company.                                 | uint64 and Employee                   | ✓      |
+| Question                                                                       | My answer                 | Result |
+| ------------------------------------------------------------------------------ | ------------------------- | ------ |
+| The exact name and type of the field where BankAccount keeps its transactions. | transactions []string     | ✓      |
+| The exact error message when you borrow a book that does not exist.            | Error: Book doesn't exist | ✓      |
+| Which of your BankAccount methods have a pointer receiver?                     | Deposit and Withdraw      | ✓      |
+| How does your Shapes loop print the type name (Rectangle, Circle…)?            | reflect.typeof().name()   | ✓      |
+| Key type and value type of the map in Company.                                 | uint64 and Employee       | ✓      |
 
 ### To revise before the Defence Quiz
 
